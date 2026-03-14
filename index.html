@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С 8 марта!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>С 8 марта!</h1>
+            
+            <!-- Интерактивное фото с переворотом -->
+            <div class="flip-container image-flip" onclick="this.classList.toggle('flipped')">
+                <div class="flipper">
+                    <div class="front">
+                        <div class="image-container">
+                            <img src="flowers.png" alt="Цветы" class="flowers">
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div class="image-container back-image">
+                            
+                               <div class="image-container">
+                            <img src="flower1.jpg" alt="Цветы" class="flowers">
+                        </div> 
+                                
+                                
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Интерактивный текст с переворотом -->
+            <div class="flip-container text-flip" onclick="this.classList.toggle('flipped')">
+                <div class="flipper">
+                    <div class="front">
+                        <p class="greeting">
+                            Милые, прекрасные, любимые!<br>
+                            Пусть в этот день сбываются мечты,<br>
+                            Будьте всегда счастливыми, красивыми,<br>
+                            Как эти нежные цветы!
+                        </p>
+                    </div>
+                    <div class="back">
+                        <p class="greeting back-text">
+                            ✨ Пусть каждый день приносит радость,<br>
+                            💐 Цветы дарят улыбки,<br>
+                            💝 Любовь согревает сердце,<br>
+                            🌟 А счастье будет бесконечным!<br>
+                            <span class="small-text">(нажми ещё раз, чтобы вернуться)</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="signature">С любовью и восхищением ❤️</p>
+        </div>
+    </div>
+
+    <!-- Скрипт для салютов -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+    <script>
+        // Запускаем салюты при загрузке страницы
+        function launchFireworks() {
+            // Первая волна салютов
+            setTimeout(() => {
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#ff7f9f', '#ffb6c1', '#ff69b4', '#ff1493', '#ff5e7e']
+                });
+            }, 200);
+
+            // Вторая волна с левого края
+            setTimeout(() => {
+                confetti({
+                    particleCount: 80,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0, y: 0.5 },
+                    colors: ['#ff9a9e', '#fad0c4', '#ffb3c6', '#ffc3a0']
+                });
+            }, 500);
+
+            // Третья волна с правого края
+            setTimeout(() => {
+                confetti({
+                    particleCount: 80,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1, y: 0.5 },
+                    colors: ['#a18cd1', '#fbc2eb', '#f6d5f7', '#ff9a9e']
+                });
+            }, 800);
+
+            // Четвертая волна - по центру
+            setTimeout(() => {
+                confetti({
+                    particleCount: 150,
+                    spread: 100,
+                    origin: { y: 0.7 },
+                    colors: ['#ff6f91', '#ff9671', '#ffc75f', '#f9f871', '#d65f8e']
+                });
+            }, 1200);
+
+            // Финальный залп
+            setTimeout(() => {
+                confetti({
+                    particleCount: 200,
+                    spread: 120,
+                    origin: { y: 0.5 },
+                    colors: ['#ff5e7e', '#ffb3c6', '#ff9ebb', '#ff7c9e', '#ffacc7']
+                });
+            }, 1800);
+        }
+
+        // Запускаем при загрузке
+        window.onload = launchFireworks;
+
+        // Функция для запуска салюта
+        function launchSmallConfetti() {
+            confetti({
+                particleCount: 15,
+                spread: 30,
+                origin: { y: 0.8 },
+                colors: ['#ffd700', '#ffa500', '#ff69b4', '#ff1493', '#ff7f9f']
+            });
+        }
+
+        // Добавляем салюты при перевороте фото и текста
+        document.querySelectorAll('.flip-container').forEach(container => {
+            container.addEventListener('click', function(e) {
+                e.stopPropagation();
+                launchSmallConfetti();
+            });
+        });
+
+        // Дополнительные салюты при клике в любом месте (кроме переворачивающихся элементов)
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.flip-container')) {
+                confetti({
+                    particleCount: 30,
+                    spread: 50,
+                    origin: { 
+                        x: Math.random(),
+                        y: Math.random() * 0.5
+                    },
+                    colors: ['#ffb6c1', '#ff69b4', '#ff1493', '#ff7f9f', '#ff5e7e']
+                });
+            }
+        });
+    </script>
+</body>
+</html>
